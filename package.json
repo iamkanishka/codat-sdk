@@ -1,0 +1,88 @@
+{
+  "name": "codat-sdk",
+  "version": "1.0.0",
+  "description": "Production-grade TypeScript/Node.js client for the Codat APIs.",
+  "author": "Kanishka Naik",
+  "license": "MIT",
+  "homepage": "https://github.com/iamkanishka/codat-sdk#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/iamkanishka/codat-sdk.git"
+  },
+  "bugs": {
+    "url": "https://github.com/iamkanishka/codat-sdk/issues"
+  },
+  "keywords": [
+    "codat",
+    "payments",
+    "checkout",
+    "fintech",
+    "typescript",
+    "sdk",
+    "balance-platform",
+    "capital",
+    "webhooks"
+  ],
+  "type": "module",
+  "main": "./dist/esm/index.js",
+  "module": "./dist/esm/index.js",
+  "types": "./dist/types/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/esm/index.js",
+      "types": "./dist/types/index.d.ts"
+    },
+    "./webhooks": {
+      "import": "./dist/esm/webhooks/index.js",
+      "types": "./dist/types/webhooks/index.d.ts"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "build": "npm run build:esm && npm run build:types",
+    "build:esm": "tsc -p tsconfig.esm.json",
+    "build:types": "tsc -p tsconfig.types.json",
+    "clean": "rimraf dist",
+    "prebuild": "npm run clean",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "test:ci": "vitest run --coverage --reporter=verbose --reporter=junit --outputFile=./test-results/junit.xml",
+    "lint": "eslint src test",
+    "lint:fix": "eslint src test --fix",
+    "format": "prettier --write \"src/**/*.ts\" \"test/**/*.ts\"",
+    "format:check": "prettier --check \"src/**/*.ts\" \"test/**/*.ts\"",
+    "typecheck": "tsc --noEmit",
+    "check": "npm run format:check && npm run lint && npm run typecheck",
+    "prepublishOnly": "npm run check && npm test && npm run build"
+  },
+  "dependencies": {
+    "zod": "^3.23.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.4",
+    "@trivago/prettier-plugin-sort-imports": "^6.0.2",
+    "@types/node": "^22.19.19",
+    "@typescript-eslint/eslint-plugin": "^8.59.4",
+    "@typescript-eslint/parser": "^8.59.4",
+    "@vitest/coverage-v8": "^2.1.9",
+    "eslint": "^9.39.4",
+    "eslint-config-prettier": "^9.1.0",
+    "eslint-plugin-import-x": "^4.16.2",
+    "globals": "^15.15.0",
+    "msw": "^2.14.6",
+    "prettier": "^3.3.3",
+    "rimraf": "^6.0.1",
+    "typescript": "^5.5.4",
+    "typescript-eslint": "^8.59.4",
+    "vitest": "^2.1.9"
+  }
+}
